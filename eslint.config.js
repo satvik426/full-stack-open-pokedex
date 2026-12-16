@@ -8,9 +8,12 @@ module.exports = [
     ignores: [
       'webpack.config.js',
       'eslint.config.js',
+      'playwright.config.js',
       '.eslintrc.js',
       'node_modules/**',
-      'dist/**'
+      'dist/**',
+      'test-results/**',
+      'playwright-report/**'
     ]
   },
   js.configs.recommended,
@@ -72,6 +75,22 @@ module.exports = [
       'arrow-spacing': ['error', { 'before': true, 'after': true }],
       'no-console': 'error',
       'react/prop-types': 0
+    }
+  },
+  {
+    files: ['e2e-tests/**/*.js'],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: 'module',
+      globals: {
+        ...globals.node
+      }
+    },
+    rules: {
+      'indent': ['error', 2],
+      'linebreak-style': ['error', 'unix'],
+      'quotes': ['error', 'single'],
+      'semi': ['error', 'never']
     }
   }
 ]
