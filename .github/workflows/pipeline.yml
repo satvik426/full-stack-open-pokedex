@@ -86,8 +86,9 @@ jobs:
           webhook: ${{ secrets.DISCORD_WEBHOOK }}
           status: 'Success'
           title: 'Pokedex deployed'
-          description: 'New version deployed to https://satvik-pokedex.onrender.com'
+          description: 'New version deployed to production'
           nodetail: true
+          nofail: false
 
   notify_failure:
     name: Notify Discord on failure
@@ -103,3 +104,4 @@ jobs:
           title: 'Pokedex pipeline failed'
           description: 'Commit ${{ github.sha }} by ${{ github.actor }} failed in ${{ github.workflow }}: ${{ github.event.head_commit.message }}'
           nodetail: false
+          nofail: false
