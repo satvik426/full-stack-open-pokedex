@@ -73,3 +73,33 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DEFAULT_BUMP: patch
+
+  notify_success:
+    name: Notify Discord on deploy
+    needs: [deploy, tag_release]
+    if: ${{ success() && github.event_name == 'push' && !contains(join(github.event.commits.*.message, ' '), '#skip') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send success notification
+        uses: sarisia/actions-status-discord@v1.17.1
+        with:
+          webhook: ${{ secrets.DISCORD_WEBHOOK }}
+          status: 'Success'
+          title: 'Pokedex deployed'
+          description: 'New version deployed to https://satvik-pokedex.onrender.com'
+          nodetail: true
+
+  notify_failure:
+    name: Notify Discord on failure
+    needs: [lint, test, e2e, deploy, tag_release]
+    if: ${{ failure() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send verbose failure notification
+        uses: sarisia/actions-status-discord@v1.17.1
+        with:
+          webhook: ${{ secrets.DISCORD_WEBHOOK }}
+          status: 'Failure'
+          title: 'Pokedex pipeline failed'
+          description: 'Commit ${{ github.sha }} by ${{ github.actor }} failed in ${{ github.workflow }}: ${{ github.event.head_commit.message }}'
+          nodetail: false
